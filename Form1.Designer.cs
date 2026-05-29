@@ -35,21 +35,16 @@ namespace Lab16_Variant12
                 Text      = "Створено об'єктів TimeClass: 0"
             };
 
-            // ════════════════════════════════════════════════════
-            // ВКЛАДКА 1 — КОНСТРУКТОРИ
-            // Макет рядка вводу:
-            //  [год:] [NUD 80px] [   ] [хв:] [NUD 80px] [   ] [с:] [NUD 80px]
-            //    16     52              160     192               300    326
-            // ════════════════════════════════════════════════════
+            
             tab1.Controls.Add(Hdr("Демонстрація трьох конструкторів класу TimeClass", 12));
 
-            // Ctor 1
+          
             tab1.Controls.Add(Lbl("Конструктор 1:  TimeClass()  —  час 00:00:00", 16, 50));
             btnCtor1 = Btn("Створити ▶", 16, 74);
             btnCtor1.Click += btnCtor1_Click;
             tab1.Controls.Add(btnCtor1);
 
-            // Ctor 2
+            
             tab1.Controls.Add(Lbl("Конструктор 2:  TimeClass( год, хв )", 16, 124));
             tab1.Controls.Add(Lbl("год:", 16, 152)); nudH2 = Nud(0, 23, 52, 150); tab1.Controls.Add(nudH2);
             tab1.Controls.Add(Lbl("хв:",  148, 152)); nudM2 = Nud(0, 59, 180, 150); tab1.Controls.Add(nudM2);
@@ -57,7 +52,6 @@ namespace Lab16_Variant12
             btnCtor2.Click += btnCtor2_Click;
             tab1.Controls.Add(btnCtor2);
 
-            // Ctor 3
             tab1.Controls.Add(Lbl("Конструктор 3:  TimeClass( год, хв, с )", 16, 232));
             tab1.Controls.Add(Lbl("год:", 16,  260)); nudH3 = Nud(0, 23, 52,  258); tab1.Controls.Add(nudH3);
             tab1.Controls.Add(Lbl("хв:",  148, 260)); nudM3 = Nud(0, 59, 180, 258); tab1.Controls.Add(nudM3);
@@ -69,9 +63,7 @@ namespace Lab16_Variant12
             lblResCtor = ResLbl(16, 338, 690, 100);
             tab1.Controls.Add(lblResCtor);
 
-            // ════════════════════════════════════════════════════
-            // ВКЛАДКА 2 — ВЛАСТИВОСТІ
-            // ════════════════════════════════════════════════════
+          
             tab2.Controls.Add(Hdr("Властивості: Hours, Minutes, Seconds, TotalSeconds", 12));
 
             btnShowProps = Btn("Показати властивості ▶", 16, 50);
@@ -96,12 +88,10 @@ namespace Lab16_Variant12
             lblResProps = ResLbl(16, 210, 690, 230);
             tab2.Controls.Add(lblResProps);
 
-            // ════════════════════════════════════════════════════
-            // ВКЛАДКА 3 — ПЕРЕВАНТАЖЕННЯ Add
-            // ════════════════════════════════════════════════════
+            
             tab3.Controls.Add(Hdr("Перевантаження методу Add  (3 версії)", 12));
 
-            // Add(sec)
+            
             tab3.Controls.Add(Lbl("Add( секунди ) — перевантаження 1:", 16, 50));
             tab3.Controls.Add(Lbl("сек:", 16, 78));
             nudAddSec = new NumericUpDown
@@ -116,7 +106,7 @@ namespace Lab16_Variant12
             btnAddSec.Click += btnAddSec_Click;
             tab3.Controls.Add(btnAddSec);
 
-            // Add(TimeClass) / Add(h,m,s)
+          
             tab3.Controls.Add(Lbl("Add( TimeClass )  та  Add( год, хв, с ) — перевантаження 2 і 3:", 16, 122));
             tab3.Controls.Add(Lbl("год:", 16,  150)); nudAddH = Nud(0, 23, 52,  148); tab3.Controls.Add(nudAddH);
             tab3.Controls.Add(Lbl("хв:",  148, 150)); nudAddM = Nud(0, 59, 180, 148); tab3.Controls.Add(nudAddM);
@@ -135,9 +125,7 @@ namespace Lab16_Variant12
             lblResMethods = ResLbl(16, 232, 690, 210);
             tab3.Controls.Add(lblResMethods);
 
-            // ════════════════════════════════════════════════════
-            // ВКЛАДКА 4 — ПОРІВНЯННЯ
-            // ════════════════════════════════════════════════════
+          
             tab4.Controls.Add(Hdr("Порівняння двох об'єктів  +  деконструктор", 12));
 
             tab4.Controls.Add(Lbl("Час  T1:", 16, 50));
@@ -167,9 +155,7 @@ namespace Lab16_Variant12
             };
             tab4.Controls.Add(lblDeconstruct);
 
-            // ════════════════════════════════════════════════════
-            // ВКЛАДКА 5 — СТАТИЧНІ ЧЛЕНИ
-            // ════════════════════════════════════════════════════
+            
             tab5.Controls.Add(Hdr("Статичні члени:  ObjectCount,  Now(),  FromSeconds()", 12));
 
             tab5.Controls.Add(Lbl("ObjectCount — лічильник об'єктів (відображається у верхньому рядку форми)", 16, 50));
@@ -198,9 +184,7 @@ namespace Lab16_Variant12
             lblResStatic = ResLbl(16, 244, 690, 180);
             tab5.Controls.Add(lblResStatic);
 
-            // ════════════════════════════════════════════════════
-            // ФОРМА
-            // ════════════════════════════════════════════════════
+            
             this.Text            = "Лабораторна робота №16 — Варіант 12 — Клас Time";
             this.ClientSize      = new Size(758, 534);
             this.StartPosition   = FormStartPosition.CenterScreen;
@@ -212,7 +196,7 @@ namespace Lab16_Variant12
             this.Controls.Add(tabControl);
         }
 
-        // ── Фабричні методи ─────────────────────────────────────
+       
         private Label Hdr(string text, int y) => new Label
         {
             Text      = text,
@@ -242,7 +226,7 @@ namespace Lab16_Variant12
             FlatStyle = FlatStyle.Flat
         };
 
-        // Стандартний NUD 80px — достатньо для чисел 0–86399
+      
         private NumericUpDown Nud(int min, int max, int x, int y) => new NumericUpDown
         {
             Minimum  = min,
@@ -265,7 +249,7 @@ namespace Lab16_Variant12
             Padding     = new Padding(6)
         };
 
-        // ── Поля форми ───────────────────────────────────────────
+      
         private TabControl    tabControl;
         private TabPage       tab1, tab2, tab3, tab4, tab5;
         private Label         lblCounter;
